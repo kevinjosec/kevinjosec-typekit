@@ -51,7 +51,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsdown && npm run build:css",
-    "build:css": "tailwindcss -i ./src/styles/style.css -o ./dist/style.css --minify && cp ./src/styles/tailwind.css ./dist/tailwind.css",
+    "build:css": "tailwindcss -i ./src/styles/style.css -o ./dist/style.css --minify && node -e \"require('node:fs').copyFileSync('src/styles/tailwind.css', 'dist/tailwind.css')\"",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
