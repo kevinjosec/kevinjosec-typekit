@@ -1,48 +1,87 @@
 {
   "name": "@kevinjosec/typekit",
-  "version": "0.1.4",
+  "version": "0.2.0",
+  "description": "Accessible, typed typography primitives for React, styled with Tailwind CSS.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "typography",
+    "tailwindcss",
+    "components",
+    "design-system"
+  ],
   "publishConfig": {
     "access": "public"
   },
   "type": "module",
-  "main": "dist/index.cjs.js",
-  "module": "dist/index.es.js",
-  "types": "dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
   "files": [
     "dist"
   ],
-  "style": "dist/style.css",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.es.js",
-      "require": "./dist/index.cjs.js",
-      "default": "./dist/index.es.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
-    "./style.css": {
-      "import": "./dist/style.css",
-      "default": "./dist/style.css"
-    }
+    "./style.css": "./dist/style.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
-  },
-  "scripts": {
-    "build:css": "tailwindcss -i ./src/index.css -o ./dist/style.css",
-    "build": "tsc -p tsconfig.build.json && vite build && npm run build:css",
-    "prepublishOnly": "npm run build"
+    "react": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsdown && npm run build:css",
+    "build:css": "tailwindcss -i ./src/styles/style.css -o ./dist/style.css --minify && node -e \"require('node:fs').copyFileSync('src/styles/tailwind.css', 'dist/tailwind.css')\"",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check:package": "publint --strict && attw --pack . --profile node16 --exclude-entrypoints style.css tailwind.css",
+    "verify:pack": "bash scripts/verify-pack.sh",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:package && npm run verify:pack"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.1.18",
-    "@types/node": "^25.0.1",
-    "@types/react": "^19.2.7",
-    "@vitejs/plugin-react": "^5.1.2",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.9",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

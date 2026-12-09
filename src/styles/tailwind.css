@@ -1,0 +1,8 @@
+/*
+ * For apps that already use Tailwind CSS v4. Import it AFTER tailwindcss:
+ *   @import "tailwindcss";
+ *   @import "@kevinjosec/typekit/tailwind.css";
+ * It tells your Tailwind build to scan this package, so the components'
+ * classes are generated with your theme. Do not also import style.css.
+ */
+@source "./index.js";

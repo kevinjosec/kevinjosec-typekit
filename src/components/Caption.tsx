@@ -1,10 +1,11 @@
-import clsx from "clsx";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { cn } from "../lib/cn";
 
-type CaptionProps = {
-  className?: string;
-  children: React.ReactNode;
-};
+export type CaptionProps = ComponentPropsWithoutRef<"span">;
 
-export const Caption: React.FC<CaptionProps> = ({ className, children }) => {
-  return <span className={clsx("text-xs text-gray-500", className)}>{children}</span>;
-};
+export const Caption = forwardRef<HTMLSpanElement, CaptionProps>(function Caption(
+  { className, ...props },
+  ref,
+) {
+  return <span ref={ref} className={cn("text-xs text-gray-500", className)} {...props} />;
+});

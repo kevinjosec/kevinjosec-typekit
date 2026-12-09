@@ -1,10 +1,15 @@
-import clsx from "clsx";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { cn } from "../lib/cn";
+import type { HeadingLevel } from "./Heading";
 
-type SubtitleProps = {
-  className?: string;
-  children: React.ReactNode;
+export type SubtitleProps = ComponentPropsWithoutRef<"h3"> & {
+  /** HTML heading level. Default `h3`. */
+  as?: HeadingLevel;
 };
 
-export const Subtitle: React.FC<SubtitleProps> = ({ className, children }) => {
-  return <h3 className={clsx("text-lg font-medium text-gray-700", className)}>{children}</h3>;
-};
+export const Subtitle = forwardRef<HTMLHeadingElement, SubtitleProps>(function Subtitle(
+  { as: Tag = "h3", className, ...props },
+  ref,
+) {
+  return <Tag ref={ref} className={cn("text-lg font-medium text-gray-700", className)} {...props} />;
+});

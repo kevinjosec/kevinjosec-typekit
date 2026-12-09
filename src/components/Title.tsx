@@ -1,10 +1,15 @@
-import clsx from "clsx";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { cn } from "../lib/cn";
+import type { HeadingLevel } from "./Heading";
 
-type TitleProps = {
-  className?: string;
-  children: React.ReactNode;
+export type TitleProps = ComponentPropsWithoutRef<"h1"> & {
+  /** HTML heading level. Default `h1`. */
+  as?: HeadingLevel;
 };
 
-export const Title: React.FC<TitleProps> = ({ className, children }) => {
-  return <h1 className={clsx("text-3xl font-bold", className)}>{children}</h1>;
-};
+export const Title = forwardRef<HTMLHeadingElement, TitleProps>(function Title(
+  { as: Tag = "h1", className, ...props },
+  ref,
+) {
+  return <Tag ref={ref} className={cn("text-3xl font-bold", className)} {...props} />;
+});

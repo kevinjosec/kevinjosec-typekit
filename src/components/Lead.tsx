@@ -1,11 +1,11 @@
-import clsx from "clsx";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { cn } from "../lib/cn";
 
-type LeadTextProps = {
-  className?: string;
-  children: React.ReactNode;
-};
+export type LeadTextProps = ComponentPropsWithoutRef<"p">;
 
-export const LeadText: React.FC<LeadTextProps> = ({ className, children }) => {
-  return <p className={clsx("text-lg font-normal", className)}>{children}</p>;
-};
-    
+export const LeadText = forwardRef<HTMLParagraphElement, LeadTextProps>(function LeadText(
+  { className, ...props },
+  ref,
+) {
+  return <p ref={ref} className={cn("text-lg font-normal", className)} {...props} />;
+});
