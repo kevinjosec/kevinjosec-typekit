@@ -1,26 +1,12 @@
+// Dev server for the local demo app only (npm run dev). The library is built by tsdown.
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import path from "path";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    lib: {
-      entry: path.resolve(__dirname, "src/index.ts"),
-      name: "Typography",
-      formats: ["es", "cjs"],
-      fileName: (format) => `index.${format}.js`
-    },
-    outDir: "dist",
-    rollupOptions: {
-      external: ["react", "react-dom"],
-      output: {
-        globals: {
-          react: "React",
-          "react-dom": "ReactDOM"
-        }
-      }
-    },
-    emptyOutDir: false
-  }
+  plugins: [react(), tailwindcss()],
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.tsx"],
+  },
 });

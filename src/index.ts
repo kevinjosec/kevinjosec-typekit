@@ -8,3 +8,4 @@ export * from "./components/Paragraph";
 export * from "./components/Subheading";
 export * from "./components/Subtitle";
 export * from "./components/Title";
+export { cn } from "./lib/cn";

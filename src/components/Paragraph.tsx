@@ -1,17 +1,19 @@
-import clsx from "clsx";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { cn } from "../lib/cn";
 
-type ParagraphProps = {
+export type ParagraphProps = ComponentPropsWithoutRef<"p"> & {
   size?: "sm" | "md" | "lg";
-  className?: string;
-  children: React.ReactNode;
 };
 
 const sizeClasses = {
   sm: "text-sm",
   md: "text-base",
   lg: "text-lg",
-};
+} as const;
 
-export const Paragraph: React.FC<ParagraphProps> = ({ size = "md", className, children }) => {
-  return <p className={clsx(sizeClasses[size], className)}>{children}</p>;
-};
+export const Paragraph = forwardRef<HTMLParagraphElement, ParagraphProps>(function Paragraph(
+  { size = "md", className, ...props },
+  ref,
+) {
+  return <p ref={ref} className={cn(sizeClasses[size], className)} {...props} />;
+});

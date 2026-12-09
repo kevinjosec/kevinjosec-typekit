@@ -1,9 +1,12 @@
-import clsx from "clsx";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { cn } from "../lib/cn";
 
-type HeadingProps = {
+export type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+export type HeadingProps = ComponentPropsWithoutRef<"h1"> & {
+  /** HTML heading level. Pick it for document structure, not for looks. Default `h1`. */
+  as?: HeadingLevel;
   size?: "4xl" | "3xl" | "2xl" | "xl";
-  className?: string;
-  children: React.ReactNode;
 };
 
 const sizeClasses = {
@@ -11,8 +14,11 @@ const sizeClasses = {
   "3xl": "text-4xl font-semibold",
   "2xl": "text-3xl font-semibold",
   xl: "text-2xl font-medium",
-};
+} as const;
 
-export const Heading: React.FC<HeadingProps> = ({ size = "2xl", className, children }) => {
-  return <h1 className={clsx(sizeClasses[size], className)}>{children}</h1>;
-};
+export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Heading(
+  { as: Tag = "h1", size = "2xl", className, ...props },
+  ref,
+) {
+  return <Tag ref={ref} className={cn(sizeClasses[size], className)} {...props} />;
+});
